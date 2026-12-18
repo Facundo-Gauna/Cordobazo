@@ -1,0 +1,7 @@
+{
+  "name": "cordobazo",
+  "private": true,
+  "type": "module",
+  "description": "Mapa interactivo para aprender economía y política. Sitio estático, sin build; api/chat.js es un proxy opcional para el asistente de IA.",
+  "license": "MIT"
+}

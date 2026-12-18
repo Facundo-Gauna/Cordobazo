@@ -1,0 +1,16 @@
+# Vercel
+.vercel/
+
+# Variables de entorno y claves: nunca al repo
+.env
+.env.*
+!.env.example
+
+# Respaldos bajados desde la página (tienen tus notas y charlas)
+mapa-progreso-*.json
+
+# Dependencias y sistema
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

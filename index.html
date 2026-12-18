@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordobazo: economía y política en un año</title>
+<meta name="description" content="Mapa interactivo para aprender economía y política en un año: estaciones por concepto, cuándo estudiarlas, links a cada recurso y progreso guardado.">
+<meta name="claude:search" content="Cordobazo: un plan de un año para aprender economía y política, con un mapa en forma de plano de subte de cinco líneas: economía, política, ideas y escuelas, Argentina y hábitos. Cada estación es un concepto con cuándo estudiarlo, por qué y links a libros, cursos y videos; hay un laboratorio con modelos para tocar (oferta y demanda, multiplicador, inflación, ejes políticos), glosario, notas, tarjetas de repaso, cronómetro, búsqueda, asistente de IA y respaldo. Se ve como un diario económico: titulares con serif, filetes, franja de indicadores, rosetones de billete y un hemiciclo de avance. También sirve como roadmap o plan de estudio.">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="page">
+<nav class="top" aria-label="Secciones"><div class="wrap">
+<a href="#semana">Esta semana</a><a href="#mapa">Mapa</a><a href="#estaciones">Estaciones</a><a href="#calendario">Calendario</a><a href="#lab">Laboratorio</a><a href="#escuelas">Escuelas</a><a href="#ia">Asistente IA</a><a href="#progreso">Progreso</a>
+<button type="button" class="tmr" id="tmr" hidden></button>
+<button type="button" class="theme" id="themeBtn">Tema: automático</button>
+</div></nav>
+<div class="ticker" id="ticker" role="region" aria-label="Tus indicadores"></div>
+
+<main>
+<header class="hero band"><div class="wrap grid">
+<div>
+<p class="nameplate"><img src="icon.svg" alt="" width="44" height="44"><span>Cordobazo</span></p>
+<p class="dateline">Economía y política, estación por estación</p>
+<h1>Tu mapa de un año para aprender economía y política</h1>
+<p class="lead">Cinco líneas que avanzan juntas, como un plano de subte. Cada estación es un concepto: tocala para ver qué aprender, por qué, cuándo y adónde ir. Con todo junto son unas 9 horas por semana durante un año; si preferís unas 5, elegí el ritmo de dos años.</p>
+<div class="lines" id="lineKeys"></div>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b id="stPct">0%</b><span>del mapa hecho</span></div>
+<div class="stat"><b id="stWeek">1</b><span id="stWeekL">semana de 52</span></div>
+<div class="stat"><b id="stHours">0</b><span>horas hechas</span></div>
+</div>
+<div class="startrow"><label for="start">Empiezo el</label><input type="date" id="start"><label for="pace">Ritmo</label><select id="pace"><option value="1">1 año, unas 9 h por semana</option><option value="1.5">18 meses, unas 6 h</option><option value="2">2 años, unas 5 h</option></select><button class="btn" id="goToday" type="button">Ir a esta semana</button></div>
+<p class="next" id="nextLine"></p>
+<div class="search" role="search"><label class="sr" for="q">Buscar</label><input type="search" id="q" placeholder="Buscar en temas, recursos, notas y tarjetas  ( / )" autocomplete="off" spellcheck="false"><div class="qres" id="qRes" aria-live="polite" hidden></div></div>
+</div>
+</div>
+<div class="route" aria-hidden="true"><svg viewBox="0 0 1200 290" xmlns="http://www.w3.org/2000/svg">
+<text class="stg" x="20" y="18">Etapa 1 · Las bases</text><text class="stg" x="420" y="18">Etapa 2 · La estructura</text><text class="stg" x="780" y="18">Etapa 3 · Las escuelas</text>
+<line class="div" x1="400" y1="4" x2="400" y2="282"/><line class="div" x1="760" y1="4" x2="760" y2="282"/>
+<path class="ln" stroke="var(--pol)" d="M-20 60 H900 L972 132 H1090"/>
+<path class="ln" stroke="var(--ide)" d="M-20 110 H930 L966 146 H1090"/>
+<path class="ln" stroke="var(--eco)" d="M-20 160 H1090"/>
+<path class="ln" stroke="var(--arg)" d="M-20 210 H930 L966 174 H1090"/>
+<path class="ln lh" stroke="var(--hab)" d="M-20 260 H900 L972 188 H1090"/>
+<circle class="sta" cx="120" cy="60" r="10" stroke="var(--pol)"/><text x="120" y="41" text-anchor="middle">Justicia</text>
+<circle class="sta" cx="285" cy="60" r="10" stroke="var(--pol)"/><text x="285" y="41" text-anchor="middle">Derecha e izquierda</text>
+<circle class="sta" cx="560" cy="60" r="10" stroke="var(--pol)"/><text x="560" y="41" text-anchor="middle">Los clásicos</text>
+<circle class="sta" cx="830" cy="60" r="10" stroke="var(--pol)"/><text x="830" y="41" text-anchor="middle">Liberalismo</text>
+<circle class="sta" cx="180" cy="110" r="10" stroke="var(--ide)"/><text x="180" y="91" text-anchor="middle">Hay más de una economía</text>
+<circle class="sta" cx="600" cy="110" r="10" stroke="var(--ide)"/><text x="600" y="91" text-anchor="middle">Historia de las ideas</text>
+<circle class="sta" cx="860" cy="110" r="10" stroke="var(--ide)"/><text x="860" y="91" text-anchor="middle">Keynesiana</text>
+<circle class="sta" cx="90" cy="160" r="10" stroke="var(--eco)"/><text x="90" y="141" text-anchor="middle">Escasez</text>
+<circle class="sta" cx="250" cy="160" r="10" stroke="var(--eco)"/><text x="250" y="141" text-anchor="middle">Oferta y demanda</text>
+<circle class="sta" cx="470" cy="160" r="10" stroke="var(--eco)"/><text x="470" y="141" text-anchor="middle">Dinero e inflación</text>
+<circle class="sta" cx="680" cy="160" r="10" stroke="var(--eco)"/><text x="680" y="141" text-anchor="middle">Tipo de cambio</text>
+<circle class="sta" cx="300" cy="210" r="10" stroke="var(--arg)"/><text x="300" y="191" text-anchor="middle">Leer datos</text>
+<circle class="sta" cx="560" cy="210" r="10" stroke="var(--arg)"/><text x="560" y="191" text-anchor="middle">Historia política</text>
+<circle class="sta" cx="850" cy="210" r="10" stroke="var(--arg)"/><text x="850" y="191" text-anchor="middle">Argentina en debate</text>
+<text class="stg" x="20" y="250">Hábitos, todo el año</text>
+<rect class="end" x="1080" y="114" width="64" height="92" rx="32"/>
+<text class="fin" x="1112" y="98" text-anchor="middle">Tu síntesis</text>
+</svg></div>
+</header>
+
+<section id="semana" class="band"><div class="wrap">
+<div class="maphead"><h2>Esta semana</h2><button type="button" class="btn" data-open="_g">Preguntarle al asistente qué estudiar</button></div>
+<div id="weekBody"></div>
+</div></section>
+
+<section id="mapa" class="band"><div class="wrap">
+<div class="maphead">
+<div><h2>El mapa</h2><p class="mute small" style="margin-top:6px">Deslizá hacia los costados para recorrer el año. Las líneas finas unen cada estación con lo que conviene saber antes.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Mostrar líneas"></div>
+</div>
+<div class="mapbox" id="mapbox" role="region" aria-label="Mapa de estaciones por semana y por línea; se desplaza hacia los costados" tabindex="0"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="legend"><span><em style="background:var(--eco)"></em>Terminada</span><span><em></em>Pendiente</span><span><em style="opacity:.4"></em>Falta algo antes</span><span><i style="width:2px;height:14px;background:var(--acc);display:inline-block"></i>Hoy</span></div>
+</div></section>
+
+<section id="estaciones" class="band" style="padding-top:0"><div class="wrap">
+<h2>Las estaciones, etapa por etapa</h2>
+<div class="stages" id="stages"></div>
+</div></section>
+
+<section id="calendario" class="band"><div class="wrap">
+<h2>El año semana por semana</h2>
+<p class="mute" style="margin-top:8px">Cada barra es el tramo en que conviene estudiar ese concepto. La raya roja marca la semana en la que estás según tu fecha de inicio y tu ritmo.</p>
+<div class="gantt" id="gantt"></div>
+</div></section>
+
+<section id="lab" class="band"><div class="wrap">
+<h2>Laboratorio</h2>
+<p class="mute" style="margin-top:8px;max-width:75ch">Cuatro modelos para tocar. Mové los controles, seguí los pasos de a uno y probá el desafío: se entiende más rápido cuando ves qué pasa si cambiás algo. Cada modelo te lleva a la estación donde se estudia en serio.</p>
+<div id="labs"></div>
+<div class="glossbox" id="gloss">
+<div class="maphead"><div><h3>Glosario</h3><p class="small mute" id="glossN"></p></div><input type="search" id="glossQ" placeholder="Buscar un término" aria-label="Buscar en el glosario"></div>
+<dl class="glist" id="glossList"></dl>
+</div>
+</div></section>
+
+<section id="escuelas" class="band"><div class="wrap">
+<h2>Comparar escuelas</h2>
+<p class="mute" style="margin-top:8px">La etapa 3 lee a cada tradición contada por los suyos y por sus críticos. Esta es la idea central de cada una, con su presentación en Exploring Economics, una red académica que clasifica recursos por escuela.</p>
+<div class="schools" id="schools"></div>
+</div></section>
+
+<section id="ia" class="band"><div class="wrap">
+<h2>Asistente de IA</h2>
+<p class="mute" style="margin-top:8px;max-width:75ch">Conectá el modelo que quieras: Claude, GPT, Gemini, OpenRouter, o uno que corra gratis en tu computadora con Ollama o LM Studio. En cada estación aparece “Preguntale a la IA”, que ya sabe de qué trata, qué recursos tiene y qué anotaste. Puede explicarte simple, tomarte un repaso, darte ejercicios y corregir tus respuestas. <span id="aiState"></span></p>
+<div class="aicfg">
+<form id="aiCfg" autocomplete="off">
+<label for="cfProv">Proveedor</label><select id="cfProv"></select>
+<p class="small mute" id="cfHelp"></p>
+<label for="cfBase">Dirección del servidor (URL base)</label><input id="cfBase" type="url" inputmode="url" spellcheck="false">
+<label for="cfModel">Modelo</label><input id="cfModel" list="cfModels" spellcheck="false"><datalist id="cfModels"></datalist>
+<label for="cfKey">Clave de API</label><input id="cfKey" type="password" spellcheck="false" autocomplete="off">
+<label class="chk"><input type="checkbox" id="cfRemember"> Recordar la clave en este navegador</label>
+<details><summary>Opciones avanzadas: proxy</summary>
+<label class="chk"><input type="checkbox" id="cfProxy"> Usar el proxy de esta página (/api/chat)</label>
+<label for="cfToken">Contraseña del proxy (PROXY_TOKEN), si la definiste</label><input id="cfToken" type="password" spellcheck="false" autocomplete="off">
+<p class="small mute">Solo existe si la página está publicada en Vercel con su carpeta <code>api</code>. Sirve si un proveedor no acepta pedidos directos desde el navegador: tu clave pasa por el servidor de esta página para llegar al proveedor, sin guardarse. No sirve para modelos locales. La contraseña solo hace falta si quien publicó la página la definió. Detalles en el README.</p>
+</details>
+<div class="io"><button class="btn primary" type="submit">Guardar</button><button class="btn" type="button" id="cfTest">Probar y ver modelos</button><button class="btn" type="button" id="cfOpen">Abrir el asistente general</button></div>
+<p id="cfMsg" class="small" aria-live="polite"></p>
+<button type="button" class="reset" id="cfForget">Olvidar configuración y clave</button>
+</form>
+<div class="aiinfo">
+<h3>Dónde queda tu clave</h3>
+<ul>
+<li>Solo en este navegador. Viaja únicamente al proveedor que elegiste (o a tu proxy, si lo activás) y no va en el respaldo.</li>
+<li>Si no tildás “Recordar”, se borra al cerrar el navegador y la volvés a pegar la próxima vez.</li>
+<li>Una extensión del navegador con permiso sobre esta página podría leerla. Usá una clave con límite de gasto y borrala del proveedor si dejás de usarla.</li>
+<li>Tus preguntas y las notas de la estación que tengas abierta viajan al proveedor. Con Ollama o LM Studio no salen de tu computadora.</li>
+<li>Cada respuesta cuesta lo que cobre tu proveedor. Un modelo local es gratis, pero suele ser más lento y equivocarse más.</li>
+<li>La IA se equivoca. Usala para entender y practicar, y confirmá datos y citas en los recursos de cada estación.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="progreso" class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Cómo vas</h2>
+<div class="prog">
+<div><div class="big" id="bigPct">0%</div><p class="mute" id="bigTxt"></p><div class="hemi" id="hemi"></div></div>
+<div class="bars" id="bars"></div>
+</div>
+<h3 style="margin-top:28px">Tu tiempo de estudio</h3>
+<p class="small mute" style="margin-top:6px">Se suma con el cronómetro o con los botones de ±15 minutos de cada estación.</p>
+<div class="tstats" id="tStats"></div>
+<div class="tchart" id="tChart"></div>
+<div class="tips">
+<div><b>De a pares.</b> Cada vez que leas una mirada, buscá la que la discute. El mapa ya las pone en paralelo.</div>
+<div><b>Anotá predicciones.</b> Para cada escuela, escribí en tus notas qué predice sobre la inflación o el empleo y buscá un caso donde falló.</div>
+<div><b>Si te atrasás,</b> cambiá la fecha de inicio o el ritmo: todo el calendario se corre sin perder lo que marcaste.</div>
+</div>
+<h3 style="margin-top:28px">Respaldo</h3>
+<p class="small mute" style="margin-top:6px">Todo lo que marcás, anotás y charlás con la IA queda solo en este navegador. Nadie más lo ve, tampoco quien publicó la página, y no hace falta cuenta. Si borrás los datos del navegador, se pierde lo que no hayas respaldado.</p>
+<p id="saveNote" aria-live="polite"></p>
+<div class="io">
+<button class="btn" id="exportBtn" type="button">Bajar respaldo</button>
+<button class="btn" id="shareBtn" type="button" hidden>Compartir respaldo</button>
+<button class="btn" id="importBtn" type="button">Cargar un respaldo</button>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+</div>
+<p class="small mute" id="ioMsg" aria-live="polite"></p>
+<p class="small mute">¿Usás el mapa en la compu y en el celular? Bajá o compartí el respaldo en uno y cargalo en el otro con “Combinar las dos cosas”: suma lo terminado, las tarjetas, las horas y las charlas de los dos.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Los cursos, las unidades de CORE en español y las páginas de los libros se revisaron el 18 de diciembre de 2026. Algunos cursos de edX y Coursera no se habilitan en todos los países: si uno no te deja inscribirte, la estación tiene otro recurso para lo mismo.</p>
+<p>Los links de libros llevan a la ficha de la editorial o de una librería para que identifiques la edición; en Argentina conviene buscarlos por título en tu librería o biblioteca.</p>
+<p>El nombre recuerda al Cordobazo, la protesta de obreros y estudiantes de Córdoba de mayo de 1969: el ícono junta un engranaje y un libro por eso.</p>
+<button class="reset" id="reset" type="button">Borrar mi progreso</button>
+</div></footer>
+</div>
+
+<div id="scrim" hidden></div>
+<aside id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="dTitle"></aside>
+
+<script src="js/data.js"></script>
+<script src="js/study.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>
